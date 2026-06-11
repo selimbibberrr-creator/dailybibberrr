@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050607" />
+  <meta name="description" content="Daily Brrr: lokale planner, habits, projecttracker en werkrooster als Android-install-ready PWA." />
+  <meta name="application-name" content="Daily Brrr" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Daily Brrr" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <title>Daily Brrr v0.98</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body class="ux-polish">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow" id="screenTitle">Vandaag</p>
+        <h1>Daily Brrr</h1>
+        <p class="muted" id="appStatus">v0.97 · lokaal</p>
+        <p class="autosave" id="autosaveStatus">opslag klaar</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost tiny" id="compactToggle" type="button">compact</button>
+        <button class="ghost tiny" id="undoButton" type="button">↶ undo</button>
+        <button class="ghost tiny" type="button" data-nav="search">zoek</button>
+        <button class="ghost tiny" type="button" data-nav="settings">backup</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active" data-screen="today">
+        <article class="hero">
+          <div>
+            <p class="eyebrow">0.98 ANDROID READY</p>
+            <h2 id="todayDate">Vandaag</h2>
+            <p class="muted">Focus: <strong id="todayFocus">Hobby / Project / Rust</strong></p>
+            <p class="muted" style="margin-top:10px" id="todayPrompt">Start klein. Eén actie is genoeg.</p>
+          </div>
+          <div class="orb" id="levelOrb">L1</div>
+        </article>
+        <section class="stats-grid" id="todayStats"></section>
+        <section class="panel quick-panel">
+          <div class="panel-head"><div><p class="eyebrow">SNELSTART</p><h3>2 tikken naar actie</h3><p class="muted">Plan, log of start een ritual zonder zoeken.</p></div><span class="pill fuchsia">v0.98 install-ready</span></div>
+          <div class="quick-action-grid">
+            <button class="primary" data-fab="task" type="button">+ Taak</button>
+            <button class="ghost" data-fab="free" type="button">Vrij blok plannen</button>
+            <button class="ghost" data-fab="ritual" type="button">Ritual</button>
+            <button class="ghost" data-fab="checkin" type="button">Check-in</button>
+            <button class="ghost" data-fab="project" type="button">Projectlog</button>
+            <button class="ghost" data-fab="habit" type="button">Habit</button>
+          </div>
+        </section>
+        <section class="panel game-panel" id="gamePanel"></section>
+        <section class="panel quest-panel" id="dailyQuestPanel"></section>
+        <section class="panel ritual-panel" id="ritualPanel"></section>
+        <section class="panel" id="todayFreePanel"></section>
+        <section class="panel warning-panel" id="chaosPanel"></section>
+        <div class="desktop-grid">
+          <section class="panel">
+            <div class="panel-head"><div><p class="eyebrow">A11 FOCUS</p><h3>Focus-taak</h3></div><button class="tiny ghost" data-nav="planner">planner</button></div>
+            <div class="card-list" id="focusTaskList"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><p class="eyebrow">VANDAAG</p><h3>Taken</h3></div><button class="tiny ghost" data-nav="planner">planner</button></div>
+            <div class="card-list" id="todayTasks"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><p class="eyebrow">ZACHTE DISCIPLINE</p><h3>Gewoontes</h3></div><button class="tiny ghost" data-nav="habits">habits</button></div>
+            <div class="card-list" id="todayHabits"></div>
+          </section>
+          <section class="panel dashboard-wide">
+            <div class="panel-head"><div><p class="eyebrow">D15 OUTPUT</p><h3>Wat heb ik vandaag gebouwd?</h3></div><button class="tiny ghost" data-nav="projects">projecten</button></div>
+            <div class="card-list" id="todayBuilt"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="week">
+        <div class="section-title"><p class="eyebrow">Q9 KALENDERNAVIGATIE</p><h2>Weekplanner</h2><p class="muted">Weekoverzicht, datum-sprong en recurring taken.</p></div>
+        <section class="panel">
+          <div class="week-controls">
+            <button class="ghost tiny" id="weekPrev" type="button">← vorige</button>
+            <strong class="pill fuchsia" id="weekLabel">week</strong>
+            <div class="toolbar"><input id="jumpDate" type="date" /><button class="ghost tiny" id="jumpDateButton" type="button">spring</button><button class="ghost tiny" id="weekToday" type="button">deze week</button><button class="ghost tiny" id="weekNext" type="button">volgende →</button></div>
+          </div>
+          <div class="week-grid" id="weekGrid"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="planner">
+        <div class="section-title"><p class="eyebrow">A6 + A10 + A11 + A13</p><h2>Planner</h2><p class="muted">Templates, subtaken, focus-taak van de dag en chaos-detectie.</p></div>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">TEMPLATES</p><h3>Snelle taaktemplates</h3></div></div>
+          <div class="template-grid" id="taskTemplateButtons"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">NIEUW</p><h3>Taak toevoegen</h3></div></div>
+          <form id="taskForm">
+            <label>Titel<input id="taskTitle" maxlength="140" placeholder="bv. 30 min aan project werken" required /></label>
+            <div class="form-row three">
+              <label>Datum<input id="taskDate" type="date" /></label>
+              <label>Categorie<select id="taskCategory"></select></label>
+              <label>Prioriteit<select id="taskPriority"></select></label>
+            </div>
+            <div class="form-row three">
+              <label>Status<select id="taskStatus"></select></label>
+              <label>Herhaling<select id="taskRecurrence"></select></label>
+              <label>Template<select id="taskTemplate"></select></label>
+            </div>
+            <label>Subtaken<textarea id="taskSubtasks" maxlength="600" placeholder="Eén subtaak per lijn of gescheiden door komma’s"></textarea></label>
+            <label class="checkbox-label"><input id="taskIsFocus" type="checkbox" /> Maak dit de focus-taak van deze dag</label>
+            <button class="primary form-primary" type="submit">Taak opslaan</button>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">LIJST</p><h3>Taken</h3></div></div>
+          <div class="toolbar split">
+            <div class="toolbar"><input id="plannerFilterDate" type="date" /><select id="plannerFilterStatus"></select><select id="plannerFilterCategory"></select></div>
+            <div class="toolbar"><button class="ghost tiny" id="showTodayTasks" type="button">vandaag</button><button class="ghost tiny" id="showAllTasks" type="button">alles</button></div>
+          </div>
+          <div class="card-list" id="taskList"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="habits">
+        <div class="section-title"><p class="eyebrow">B10 + B14 + B15 + B17</p><h2>Gewoontes</h2><p class="muted">Habit templates, minimumversie, focus van de week en gemiste-habit analyse.</p></div>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">TEMPLATES</p><h3>Habit templates</h3></div></div>
+          <div class="template-grid" id="habitTemplateButtons"></div>
+        </section>
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-head"><div><p class="eyebrow">NIEUW</p><h3>Gewoonte toevoegen</h3></div></div>
+            <form id="habitForm">
+              <label>Gewoonte<input id="habitTitle" maxlength="90" placeholder="bv. 5 minuten hobby" required /></label>
+              <div class="form-row"><label>Domein<select id="habitCategory"></select></label><label>Minimumversie<input id="habitMinimum" maxlength="90" placeholder="bv. 5 minuten telt" /></label></div>
+              <label class="checkbox-label"><input id="habitFocusWeek" type="checkbox" /> Maak focus van de week</label>
+              <button class="primary" type="submit">Gewoonte toevoegen</button>
+            </form>
+            <div class="card-list" id="habitList" style="margin-top:14px"></div>
+          </section>
+          <section class="panel">
+            <div id="habitDetail"></div>
+          </section>
+        </div>
+        <section class="panel warning-panel"><div class="panel-head"><div><p class="eyebrow">B14 ANALYSE</p><h3>Gemiste habits</h3></div></div><div id="missedHabitPanel"></div></section>
+      </section>
+
+      <section class="screen" data-screen="projects">
+        <div class="section-title"><p class="eyebrow">D3 + D4 + D10 + D14 + D15</p><h2>Projecten</h2><p class="muted">Projectdoelen, status, output tracker, backlog naar dagtaak en dagelijkse bouwsamenvatting.</p></div>
+        <datalist id="projectNameList"></datalist>
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-head"><div><p class="eyebrow">PROJECTBEHEER</p><h3>Project toevoegen</h3></div></div>
+            <form id="projectForm">
+              <label>Naam<input id="projectNameNew" maxlength="80" placeholder="bv. Nieuwe VST website" /></label>
+              <div class="form-row"><label>Domein<select id="projectDomain"></select></label><label>Status<select id="projectStatusNew"></select></label></div>
+              <label>Eerste doel<input id="projectGoalNew" maxlength="120" placeholder="bv. v1 prototype bruikbaar maken" /></label>
+              <button class="primary" type="submit">Project toevoegen</button>
+            </form>
+            <div class="card-list" id="projectList" style="margin-top:14px"></div>
+          </section>
+          <section class="panel">
+            <div id="projectDetail"></div>
+            <form id="projectGoalForm" style="margin-top:14px">
+              <label>Doel voor actief project<input id="projectGoalTitle" maxlength="120" placeholder="bv. dashboard afronden" /></label>
+              <button class="primary" type="submit">Doel toevoegen</button>
+            </form>
+            <form id="backlogForm" style="margin-top:14px">
+              <label>Backlog-item voor actief project<input id="backlogTitle" maxlength="140" placeholder="bv. UI flow afwerken" /></label>
+              <div class="form-row"><label>Prioriteit<select id="backlogPriority"></select></label><button class="primary" type="submit">Backlog toevoegen</button></div>
+            </form>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">PROJECTLOG</p><h3>Sessie loggen</h3></div></div>
+          <form id="projectLogForm">
+            <div class="form-row">
+              <label>Datum<input id="projectLogDate" type="date" /></label>
+              <label>Project<input id="projectLogProject" list="projectNameList" maxlength="80" placeholder="Daily Brrr" /></label>
+            </div>
+            <div class="form-row three">
+              <label>Type<select id="projectLogType"></select></label>
+              <label>Duur<input id="projectLogDuration" type="number" min="0" max="1440" placeholder="min" /></label>
+              <label>State<select id="projectLogState"></select></label>
+            </div>
+            <label>Output tracker<input id="projectLogOutput" maxlength="180" placeholder="bv. feature gebouwd, bug gefixt, export gemaakt" /></label>
+            <label>Notitie<textarea id="projectLogNote" maxlength="1200" placeholder="Wat heb je gedaan / volgende stap?"></textarea></label>
+            <button class="primary" type="submit">Projectlog opslaan</button>
+          </form>
+          <div class="card-list" id="projectLogList" style="margin-top:14px"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="checkin">
+        <div class="section-title"><p class="eyebrow">0.9.2 WERKUURROOSTER + CHECK-IN</p><h2>Check-in</h2><p class="muted">Eerst werkuren van deze week invullen. Daarna weet Daily Brrr direct wanneer je vrij bent om te plannen.</p></div>
+        <section class="panel" id="workSchedulePanel">
+          <div class="panel-head"><div><p class="eyebrow">STAP 1 · WERKUREN</p><h3>Werkrooster deze week</h3><p class="muted" id="workWeekLabel">Week</p></div><span class="pill warn" id="workScheduleStatus">nog niet ingesteld</span></div>
+          <div class="settings-actions" style="margin-bottom:12px">
+            <button class="ghost tiny" id="workQuickWeekdays" type="button">ma-vr 07-19</button>
+            <button class="ghost tiny" id="workQuickEveryDay" type="button">elke dag 07-19</button>
+            <button class="ghost tiny" id="workQuickClear" type="button">week vrij</button>
+          </div>
+          <form id="workScheduleForm">
+            <div class="work-grid" id="workHoursGrid"></div>
+            <button class="primary" type="submit">Werkuren opslaan</button>
+          </form>
+        </section>
+        <section class="panel warning-panel" id="checkinGatePanel"></section>
+        <section class="panel" id="checkinPanel">
+          <div class="panel-head"><div><p class="eyebrow">STAP 2 · DAGELIJKSE CHECK-IN</p><h3>Dagstatus</h3></div></div>
+          <form id="checkinForm">
+            <div class="form-row"><label>Datum<input id="checkinDate" type="date" /></label><label>Mood<input id="moodLabel" maxlength="80" placeholder="gefocust / chaotisch / flow" /></label></div>
+            <div class="grid-2">
+              <label>Energie <strong id="energyValue">5</strong><input id="energyRange" type="range" min="0" max="10" value="5" /></label>
+              <label>Focus <strong id="focusValue">5</strong><input id="focusRange" type="range" min="0" max="10" value="5" /></label>
+              <label>Motivatie <strong id="motivationValue">5</strong><input id="motivationRange" type="range" min="0" max="10" value="5" /></label>
+              <label>Creativiteit <strong id="creativityValue">5</strong><input id="creativityRange" type="range" min="0" max="10" value="5" /></label>
+              <label>Stress <strong id="stressValue">5</strong><input id="stressRange" type="range" min="0" max="10" value="5" /></label>
+            </div>
+            <label>Notitie<textarea id="checkinNote" maxlength="1600" placeholder="Kort antwoord is genoeg."></textarea></label>
+            <button class="primary form-primary" id="saveCheckinButton" type="submit">Check-in opslaan</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="dashboard">
+        <div class="section-title"><p class="eyebrow">E14 + E18 + E19</p><h2>Dashboard</h2><p class="muted">Weekrapport, wat werkt voor mij, wat saboteert mij, grafieken en layout keuze.</p></div>
+        <section class="panel"><div class="panel-head"><div><p class="eyebrow">H4 LAYOUT</p><h3>Dashboard layout</h3></div><select id="dashboardLayoutMode"><option value="default">standaard</option><option value="focus">focus eerst</option><option value="project">project eerst</option><option value="compact">compact stats</option></select></div></section>
+        <section id="dashboardSummary"></section>
+        <div id="dashboardDynamic"></div>
+      </section>
+
+      <section class="screen" data-screen="search">
+        <div class="section-title"><p class="eyebrow">Q1 + Q3 + Q4</p><h2>Zoeken & filteren</h2><p class="muted">Zoek door taken, habits, projecten, backlog, projectlogs en check-ins.</p></div>
+        <section class="panel">
+          <div class="form-row three"><label>Zoeken<input id="globalSearch" placeholder="bv. Ableton, hobby, focus" /></label><label>Categorie<select id="searchCategory"></select></label><label>Project<select id="searchProject"></select></label></div>
+          <div class="toolbar"><input id="searchDate" type="date" /><button class="ghost tiny" id="clearSearch" type="button">wissen</button></div>
+          <div class="card-list" id="searchResults"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="settings">
+        <div class="section-title"><p class="eyebrow">0.98 ANDROID INSTALL READY</p><h2>Backup, herstel & installatie</h2><p class="muted">Backup, import, repair, PWA-installatie, update/cache-tools en Android uitleg.</p></div>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">STATUS</p><h3>Lokale opslag</h3></div></div>
+          <p class="muted" id="storageInfo">status</p>
+          <div class="settings-actions" style="margin-top:14px">
+            <button class="primary" id="exportJson" type="button">JSON backup</button>
+            <button class="ghost" id="copyJson" type="button">JSON kopiëren</button>
+            <button class="ghost" id="exportCsvTasks" type="button">CSV taken</button>
+            <button class="ghost" id="exportCsvHabits" type="button">CSV habits</button>
+            <button class="ghost" id="exportCsvProjects" type="button">CSV projecten</button>
+            <label class="file-button">Import preview<input id="importFile" type="file" accept="application/json,.json" hidden /></label>
+          </div>
+        </section>
+        <section class="panel install-panel">
+          <div class="panel-head"><div><p class="eyebrow">ANDROID PWA</p><h3>Installeren als app</h3><p class="muted" id="installInfo">install info</p></div><span class="pill fuchsia">v0.98</span></div>
+          <div id="installGuidePanel"></div>
+          <div class="settings-actions" style="margin-top:14px">
+            <button class="primary" id="installAppButton" type="button">App installeren</button>
+            <button class="ghost" id="copyAppUrl" type="button">URL delen/kopiëren</button>
+            <button class="ghost" id="forceUpdateApp" type="button">Update/cache fix</button>
+            <button class="ghost" id="clearPwaCache" type="button">Cache wissen</button>
+          </div>
+        </section>
+        <section class="panel preview" id="importPreview"></section>
+        <section class="panel diagnostics-panel"><div class="panel-head"><div><p class="eyebrow">0.98 DIAGNOSTICS</p><h3>App diagnose</h3><p class="muted">Snelle controle van data, opslag en modules voor v1.0.</p></div><span class="pill blue">code polish</span></div><div id="diagnosticsPanel" class="diagnostics-grid"></div></section>
+        <section class="panel"><div class="settings-actions"><button class="primary" id="applyImport" type="button">Import toepassen</button><button class="ghost" id="cancelImport" type="button">Import annuleren</button><button class="ghost" id="repairData" type="button">Data repair</button><button class="ghost" id="generateTestData" type="button">Testdata</button><button class="danger" id="resetData" type="button">reset data</button></div></section>
+        <section class="panel"><div class="panel-head"><div><p class="eyebrow">S3 PRULLENBAK</p><h3>Verwijderde items</h3></div><button class="danger tiny" id="clearTrash" type="button">prullenbak leegmaken</button></div><div class="card-list" id="trashList"></div></section>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Hoofdnavigatie">
+    <button class="active" data-nav="today" type="button">Vandaag</button>
+    <button data-nav="week" type="button">Week</button>
+    <button data-nav="planner" type="button">Planner</button>
+    <button data-nav="habits" type="button">Habits</button>
+    <button data-nav="projects" type="button">Project</button>
+    <button data-nav="checkin" type="button">Check-in</button>
+    <button data-nav="dashboard" type="button">Dash</button>
+    <button data-nav="search" type="button">Zoek</button>
+  </nav>
+
+  <div class="fab-wrap">
+    <div class="fab-menu" id="fabMenu">
+      <button data-fab="task" type="button">+ taak</button>
+      <button data-fab="free" type="button">vrij blok</button>
+      <button data-fab="ritual" type="button">ritual</button>
+      <button data-fab="checkin" type="button">check-in</button>
+      <button data-fab="project" type="button">projectlog</button>
+      <button data-fab="habit" type="button">habit</button>
+    </div>
+    <button class="fab" id="fabButton" type="button" aria-label="Snelle actie">+</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
