@@ -1,26 +1,96 @@
 {
   "id": "/daily-brrr/",
-  "name": "Daily Brrr",
+  "name": "Daily Brrr v0.99c",
   "short_name": "Daily Brrr",
-  "description": "Persoonlijke lokale planner, habits, projecttracker, werkrooster en game-vibe cockpit.",
+  "description": "Daily Brrr: lokale planner, habits, projecttracker, werkrooster en finale v0.99c game-asset cockpit met GitHub Pages update-flow.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#050607",
   "theme_color": "#050607",
-  "categories": ["productivity", "utilities", "lifestyle"],
+  "categories": [
+    "productivity",
+    "utilities",
+    "lifestyle"
+  ],
   "lang": "nl-BE",
   "dir": "ltr",
   "prefer_related_applications": false,
   "icons": [
-    {"src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "Vandaag", "short_name": "Vandaag", "description": "Open de Daily Brrr cockpit", "url": "./index.html?screen=today", "icons": [{"src": "./assets/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Check-in", "short_name": "Check-in", "description": "Open de dagelijkse check-in", "url": "./index.html?screen=checkin", "icons": [{"src": "./assets/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Planner", "short_name": "Planner", "description": "Open de planner", "url": "./index.html?screen=planner", "icons": [{"src": "./assets/icon-192.png", "sizes": "192x192"}]}
-  ]
+    {
+      "name": "Vandaag",
+      "short_name": "Vandaag",
+      "description": "Open de Daily Brrr cockpit",
+      "url": "./index.html?screen=today",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Check-in",
+      "short_name": "Check-in",
+      "description": "Open de dagelijkse check-in",
+      "url": "./index.html?screen=checkin",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Planner",
+      "short_name": "Planner",
+      "description": "Open de planner",
+      "url": "./index.html?screen=planner",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Daily Quest",
+      "short_name": "Quest",
+      "url": "./#today",
+      "description": "Open de daily quest cockpit"
+    },
+    {
+      "name": "Ritual Mode",
+      "short_name": "Ritual",
+      "url": "./#today",
+      "description": "Start een korte ritual"
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Stats",
+      "url": "./#dashboard",
+      "description": "Bekijk XP, badges en weekinzichten"
+    }
+  ],
+  "version": "0.99c"
 }

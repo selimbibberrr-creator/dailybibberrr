@@ -4,24 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050607" />
-  <meta name="description" content="Daily Brrr: lokale planner, habits, projecttracker en werkrooster als Android-install-ready PWA." />
+  <meta name="description" content="Daily Brrr: lokale planner, habits, projecttracker en werkrooster als Android-install-ready PWA met game-vibe upgrade, asset polish en GitHub Pages update-flow." />
   <meta name="application-name" content="Daily Brrr" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Daily Brrr" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <title>Daily Brrr v0.98</title>
+  <title>Daily Brrr v0.99c</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./assets/ui/app-crest.webp" as="image" />
+  <link rel="preload" href="./assets/hud/xp-bar-full.webp" as="image" />
   <link rel="stylesheet" href="./assets/app.css" />
 </head>
-<body class="ux-polish">
+<body class="ux-polish asset-mode">
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
         <p class="eyebrow" id="screenTitle">Vandaag</p>
         <h1>Daily Brrr</h1>
-        <p class="muted" id="appStatus">v0.97 · lokaal</p>
+        <p class="muted" id="appStatus">v0.99b · lokaal</p>
         <p class="autosave" id="autosaveStatus">opslag klaar</p>
       </div>
       <div class="top-actions">
@@ -36,7 +38,7 @@
       <section class="screen active" data-screen="today">
         <article class="hero">
           <div>
-            <p class="eyebrow">0.98 ANDROID READY</p>
+            <p class="eyebrow">0.99b ASSET UPGRADE</p>
             <h2 id="todayDate">Vandaag</h2>
             <p class="muted">Focus: <strong id="todayFocus">Hobby / Project / Rust</strong></p>
             <p class="muted" style="margin-top:10px" id="todayPrompt">Start klein. Eén actie is genoeg.</p>
@@ -45,7 +47,7 @@
         </article>
         <section class="stats-grid" id="todayStats"></section>
         <section class="panel quick-panel">
-          <div class="panel-head"><div><p class="eyebrow">SNELSTART</p><h3>2 tikken naar actie</h3><p class="muted">Plan, log of start een ritual zonder zoeken.</p></div><span class="pill fuchsia">v0.98 install-ready</span></div>
+          <div class="panel-head"><div><p class="eyebrow">SNELSTART</p><h3>2 tikken naar actie</h3><p class="muted">Plan, log of start een ritual zonder zoeken.</p></div><span class="pill fuchsia">v0.99b asset-core</span></div>
           <div class="quick-action-grid">
             <button class="primary" data-fab="task" type="button">+ Taak</button>
             <button class="ghost" data-fab="free" type="button">Vrij blok plannen</button>
@@ -246,7 +248,7 @@
       </section>
 
       <section class="screen" data-screen="settings">
-        <div class="section-title"><p class="eyebrow">0.98 ANDROID INSTALL READY</p><h2>Backup, herstel & installatie</h2><p class="muted">Backup, import, repair, PWA-installatie, update/cache-tools en Android uitleg.</p></div>
+        <div class="section-title"><p class="eyebrow">0.99b ANDROID INSTALL READY</p><h2>Backup, herstel & installatie</h2><p class="muted">Backup, import, repair, PWA-installatie, update/cache-tools en Android uitleg.</p></div>
         <section class="panel">
           <div class="panel-head"><div><p class="eyebrow">STATUS</p><h3>Lokale opslag</h3></div></div>
           <p class="muted" id="storageInfo">status</p>
@@ -259,8 +261,16 @@
             <label class="file-button">Import preview<input id="importFile" type="file" accept="application/json,.json" hidden /></label>
           </div>
         </section>
+        <section class="panel asset-tuning-panel">
+          <div class="panel-head"><div><p class="eyebrow">0.99b ASSET TUNING</p><h3>Game-look afstellen</h3><p class="muted">Kies hoeveel visuele assets en feedback-effecten de app gebruikt. Alles heeft CSS fallback.</p></div><span class="pill fuchsia">assets</span></div>
+          <div class="form-row">
+            <label>Assetmodus<select id="assetModeSelect"><option value="full">Volledig · game cockpit</option><option value="lite">Licht · sneller/rustiger</option><option value="off">Uit · pure CSS fallback</option></select></label>
+            <label>Feedback FX<select id="fxModeSelect"><option value="full">Volledig</option><option value="lite">Licht</option><option value="off">Uit</option></select></label>
+          </div>
+          <div id="assetPreviewPanel" style="margin-top:14px"></div>
+        </section>
         <section class="panel install-panel">
-          <div class="panel-head"><div><p class="eyebrow">ANDROID PWA</p><h3>Installeren als app</h3><p class="muted" id="installInfo">install info</p></div><span class="pill fuchsia">v0.98</span></div>
+          <div class="panel-head"><div><p class="eyebrow">ANDROID PWA</p><h3>Installeren als app</h3><p class="muted" id="installInfo">install info</p></div><span class="pill fuchsia">v0.99b</span></div>
           <div id="installGuidePanel"></div>
           <div class="settings-actions" style="margin-top:14px">
             <button class="primary" id="installAppButton" type="button">App installeren</button>
@@ -270,7 +280,7 @@
           </div>
         </section>
         <section class="panel preview" id="importPreview"></section>
-        <section class="panel diagnostics-panel"><div class="panel-head"><div><p class="eyebrow">0.98 DIAGNOSTICS</p><h3>App diagnose</h3><p class="muted">Snelle controle van data, opslag en modules voor v1.0.</p></div><span class="pill blue">code polish</span></div><div id="diagnosticsPanel" class="diagnostics-grid"></div></section>
+        <section class="panel diagnostics-panel"><div class="panel-head"><div><p class="eyebrow">0.99b DIAGNOSTICS</p><h3>App diagnose</h3><p class="muted">Snelle controle van data, opslag en modules voor v1.0.</p></div><span class="pill blue">code polish</span></div><div id="diagnosticsPanel" class="diagnostics-grid"></div></section>
         <section class="panel"><div class="settings-actions"><button class="primary" id="applyImport" type="button">Import toepassen</button><button class="ghost" id="cancelImport" type="button">Import annuleren</button><button class="ghost" id="repairData" type="button">Data repair</button><button class="ghost" id="generateTestData" type="button">Testdata</button><button class="danger" id="resetData" type="button">reset data</button></div></section>
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">S3 PRULLENBAK</p><h3>Verwijderde items</h3></div><button class="danger tiny" id="clearTrash" type="button">prullenbak leegmaken</button></div><div class="card-list" id="trashList"></div></section>
       </section>

@@ -1,22 +1,16 @@
-# Daily Brrr v0.98
+# Daily Brrr v0.99c
 
-Lokale mobiele PWA voor planning, habits, projectlogs, werkrooster, vrije momenten, XP/quests en chaos-control.
+Finale pre-1.0 polish build.
 
-## Nieuw in v0.98
+Nieuw / aangescherpt:
+- versie, cache en manifest naar v0.99c
+- migratie vanaf v0.99b inbegrepen
+- asset/game UI behouden met fallback CSS
+- eerste-start melding om backup te maken vóór GitHub Pages update
+- install/update instructies uitgebreid in de app en in README_GITHUB_PAGES_UPDATE.md
+- service worker cache-bump zodat Android/Chrome nieuwe assets ophaalt
+- diagnostiek vermeldt de GitHub Pages update-flow
 
-- Android-install-ready PWA-configuratie.
-- Verbeterd manifest met scope, id, shortcuts, maskable icons en portrait orientation.
-- Service worker cache naar v0.98.
-- Installatiepaneel in de app met status, uitleg en update/cache-fix knoppen.
-- README_INSTALL_ANDROID.md toegevoegd.
-- .nojekyll toegevoegd voor GitHub Pages.
+Gebruik `index.html` via GitHub Pages/Vercel/Netlify voor Android PWA installatie.
 
-## Belangrijk
-
-De standalone HTML is handig om snel te testen, maar Android/Chrome installeert een PWA pas volwaardig via HTTPS.
-Gebruik de ZIP voor GitHub Pages, Vercel of Netlify.
-
-## Lokale data
-
-Daily Brrr bewaart data lokaal in de browser/app. Gebruik altijd dezelfde URL om dezelfde localStorage te behouden.
-Maak regelmatig een JSON backup via Backup > JSON backup.
+Belangrijk: upload bij GitHub Pages de inhoud van deze map naar je repo-root. Laat `index.html`, `manifest.webmanifest`, `service-worker.js` en `assets/` rechtstreeks in de root staan.
